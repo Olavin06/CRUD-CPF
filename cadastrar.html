@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>POST - Adicionar</title></head>
+<body>
+  <h1>Adicionar Vendedor</h1>
+  <form id="form">
+    <input name="nome" placeholder="Nome" required />
+    <input name="sobrenome" placeholder="Sobrenome" />
+    <input name="email" placeholder="Email" type="email" />
+    <input name="cpf" placeholder="CPF" />
+    <button type="submit">Salvar</button>
+  </form>
+
+  <a href="/CRUD-CPF/public/atualizar.html">Atualizar</a>
+  <a href="/CRUD-CPF/public/cadastrar.html">Cadastrar</a>
+  <a href="/CRUD-CPF/public/deletar.html">Deletar</a>
+  <a href="/CRUD-CPF/public/index.html">Listar</a>
+
+  <script>
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = Object.fromEntries(fd.entries());
+      const res = await fetch('/api/records', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(obj)
+      });
+      const data = await res.json();
+      alert('Criado com id: ' + data.id);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

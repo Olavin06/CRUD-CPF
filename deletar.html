@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DELETE - Excluir</title></head>
+<body>
+  <h1>Excluir registro</h1>
+  <input id="id" placeholder="ID para excluir" />
+  <button id="excluir">Excluir</button>
+
+  <a href="/CRUD-CPF/public/atualizar.html">Atualizar</a>
+  <a href="/CRUD-CPF/public/cadastrar.html">Cadastrar</a>
+  <a href="/CRUD-CPF/public/deletar.html">Deletar</a>
+  <a href="/CRUD-CPF/public/index.html">Listar</a>
+
+  <script>
+    document.getElementById('excluir').addEventListener('click', async () => {
+      const id = document.getElementById('id').value.trim();
+      if (!id) return alert('Informe ID');
+      if (!confirm('Confirma exclusão?')) return;
+      const res = await fetch(`/api/records/${id}`, { method: 'DELETE' });
+      if (res.ok) alert('Excluído');
+      else alert('Erro ao excluir');
+    });
+  </script>
+</body>
+</html>

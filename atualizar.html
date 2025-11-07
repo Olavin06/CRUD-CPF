@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PUT - Editar</title></head>
+<body>
+  <h1>Editar registro</h1>
+  <input id="id" placeholder="ID do registro" />
+  <button id="carregar">Carregar</button>
+
+  <form id="form" style="display:none">
+    <input name="nome" placeholder="Nome" />
+    <input name="sobrenome" placeholder="Sobrenome" />
+    <input name="cpf" placeholder="CPF" />
+    <button type="submit">Salvar alterações</button>
+  </form>
+
+  <a href="/CRUD-CPF/public/atualizar.html">Atualizar</a>
+  <a href="/CRUD-CPF/public/cadastrar.html">Cadastrar</a>
+  <a href="/CRUD-CPF/public/deletar.html">Deletar</a>
+  <a href="/CRUD-CPF/public/index.html">Listar</a>
+
+  <script>
+    const form = document.getElementById('form');
+    document.getElementById('carregar').addEventListener('click', async () => {
+      const id = document.getElementById('id').value.trim();
+      if (!id) return alert('Informe ID');
+      const res = await fetch(`/api/records/${id}`);
+      if (!res.ok) return alert('Registro não encontrado');
+      const data = await res.json();
+      form.style.display = '';
+      for (const k of ['nome','sobrenome','cpf']) {
+        form.elements[k].value = data[k] || '';
+      }
+      form.dataset.id = id;
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = e.target.dataset.id;
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      const res = await fetch(`/api/records/${id}`, {
+        method: 'PUT',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(obj)
+      });
+      if (res.ok) alert('Atualizado');
+      else alert('Erro');
+    });
+  </script>
+</body>
+</html>

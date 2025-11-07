@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "id": 1,
+      "nome": "Gustavo",
+      "sobrenome": "Teste",
+      "email": "gustavo@test.com",
+      "idade": "25",
+      "telefone": "11999999999",
+      "rua": "Rua A",
+      "bairro": "Centro",
+      "cidade": "São Paulo",
+      "estado": "SP",
+      "rg": "12345678",
+      "cpf": "12345678900"
+    },
+    {
+      "id": 2,
+      "nome": "Maria",
+      "sobrenome": "Silva",
+      "email": "maria@test.com",
+      "idade": "30",
+      "telefone": "11988888888",
+      "rua": "Rua B",
+      "bairro": "Bairro B",
+      "cidade": "Rio",
+      "estado": "RJ",
+      "rg": "87654321",
+      "cpf": "98765432100"
+    }
+  ]
+}
